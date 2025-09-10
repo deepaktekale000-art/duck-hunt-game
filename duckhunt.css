@@ -1,0 +1,105 @@
+/* -------------------- GLOBAL -------------------- */
+body {
+    background: url("./duckhunt-bg-4k.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    cursor: url("./target.png"), auto;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* -------------------- GAME HUD -------------------- */
+#hud {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 10;
+}
+
+#hud-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+#score,
+#timer,
+#round {
+    font-size: 22px;
+    font-family: gameFont, Arial, sans-serif;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 6px 12px;
+    border-radius: 8px;
+    user-select: none;
+    min-width: 120px;
+    text-align: center;
+}
+
+/* -------------------- STOP BUTTON -------------------- */
+#stopBtn {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 0;
+    border: none;
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(255, 0, 0, 0.6);
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+#stopBtn:hover {
+    background: red;
+    transform: scale(1.1);
+}
+
+/* -------------------- AGAIN BUTTON -------------------- */
+#againBtn {
+    width: 35px;
+    height: 35px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 0;
+    border: none;
+    background: rgba(0, 150, 255, 0.8);
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0, 150, 255, 0.6);
+    display: none; /* Hidden until game over */
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+#againBtn:hover {
+    background: rgb(0, 150, 255);
+    transform: scale(1.1);
+}
+
+/* -------------------- FONT -------------------- */
+@font-face {
+    font-family: gameFont;
+    src: url("game-font.otf");
+}
+
+/* -------------------- DUCKS -------------------- */
+img {
+    user-select: none;
+    pointer-events: auto;
+}
+
+/* Ducks hover effect - subtle feedback */
+img:hover {
+    transform: scale(1.1);
+    transition: transform 0.1s ease-in-out;
+}
